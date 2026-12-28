@@ -1,0 +1,41 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Challenge data and generated outputs
+data/raw/
+data/processed/**
+data/splits/
+checkpoints/**
+logs/**
+submissions/**
+runs/**
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.csv.tmp
+
+# Challenge archives / caches / staging / private backups
+dataset/
+.cache/
+review_package/
+review_package.zip
+project.zip
+rescued_project_roadway_zips/
+internal/
+
+# Build, coverage and packaging
+build/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
+*.spec

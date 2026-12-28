@@ -1,0 +1,35 @@
+paths:
+  test_csv: "data/raw/test/Test.csv"
+  test_images_dir: "data/raw/test/images"
+  checkpoint: "checkpoints/hrnet_all_40ep/epoch_030.pt"
+  output_csv: "submissions/submission_hrnet_all_d4_cleanthr.csv"
+  sample_submission: "data/raw/test/SampleSubmission.csv"
+
+columns:
+  id: "ID"
+  geometry: "geometry"
+  metres_per_pixel: "metres_per_pixel"
+
+image:
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+model:
+  name: "smp_unet"
+  encoder_name: "tu-hrnet_w18"
+  pretrained: false
+  in_channels: 3
+  orientation_head: false
+  presence_head: false
+
+postprocess:
+  method: "skeleton"
+  low_threshold: 0.25
+  high_threshold: 0.32
+  min_component_pixels: 0
+  min_line_length_m: 2.0
+  orientation_min_norm: 0.20
+  preserve_junction_links: true
+  simplify_px: 0.0
+  diagonal_suppression: true
+  min_skeleton_component_px: 12

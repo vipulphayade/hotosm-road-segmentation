@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hotosm-road-segmentation"
+version = "0.5.0"
+description = "Metric-aware multi-task aerial road-network segmentation and vectorisation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Project contributors" }]
+keywords = ["road extraction", "centreline", "remote sensing", "segmentation", "geometry"]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "Pillow>=10.0",
+  "opencv-python-headless>=4.9",
+  "shapely>=2.0",
+  "scipy>=1.11",
+  "scikit-image>=0.22",
+  "PyYAML>=6.0",
+  "tqdm>=4.66",
+  "torch>=2.3",
+  "torchvision>=0.21",
+  "segmentation-models-pytorch>=0.6",
+  "timm>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+plot = ["matplotlib>=3.8"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

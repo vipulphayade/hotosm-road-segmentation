@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it using these metadata."
+title: "HOTOSM Aerial Road-Network Segmentation"
+abstract: "Metric-aware multi-task segmentation and graph-aware vectorisation pipeline for aerial road-centreline extraction, with reproducible configs, tests and documentation."
+type: software
+version: "0.5.0"
+date-released: "2026-12-15"
+authors:
+  - name: "Project contributors"
+license: MIT
+keywords:
+  - road extraction
+  - centreline
+  - remote sensing
+  - semantic segmentation
+  - geometry

@@ -1,0 +1,59 @@
+seed: 42
+
+paths:
+  train_csv: "data/splits/train.csv"
+  train_images_dir: "data/raw/train/images"
+  val_csv: "data/splits/val.csv"
+  val_images_dir: "data/raw/train/images"
+  checkpoint_dir: "checkpoints/baseline"
+  log_dir: "logs/baseline"
+
+columns:
+  id: "ID"
+  geometry: "geometry"
+  metres_per_pixel: "metres_per_pixel"
+
+augmentation:
+  d4: true
+
+image:
+  size: 256
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+# All physical lengths are metres, not pixels.
+targets:
+  sigma_m: 0.75
+  support_radius_m: 1.0
+  orientation_radius_m: 1.0
+  orientation_concentration_threshold: 0.55
+
+model:
+  name: "multi_task_unet"
+  base_channels: 32
+  orientation_head: true
+  presence_head: true
+
+loss:
+  heatmap_weight: 1.0
+  support_weight: 1.0
+  cldice_weight: 0.0
+  orientation_weight: 0.0
+  presence_weight: 0.0
+  cldice_iterations: 8
+
+training:
+  epochs: 40
+  batch_size: 16
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  num_workers: 2
+  pin_memory: true
+  persistent_workers: true
+  precision: "bfloat16"  # bfloat16 | float16 | float32; script falls back if unsupported
+  channels_last: false
+  compile: false
+  gradient_clip_norm: 1.0
+  threshold_for_proxy_metric: 0.5
+  tolerance_m: 1.0
+  save_every_epoch: true

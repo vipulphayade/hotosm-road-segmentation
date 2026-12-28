@@ -1,0 +1,47 @@
+# Example skeleton-only full-path proxy sweep for tools/evaluate_checkpoints.py.
+#
+# This file only documents a parameter grid; it does not run anything and
+# contains no measured results. Scores produced with these settings are
+# local pixelised buffered-centreline proxies (raw_proxy / fullpath_proxy),
+# never official competition scores.
+#
+# Skeleton-only means: probability_to_geometry(..., use_directional_nms=False)
+# via roadseg.eval_fullpath.score_fullpath, then WKT round-trip -> raster ->
+# buffered_centerline_counts. No orientation head / directional NMS is used.
+
+# Fixed evaluation inputs (override on the CLI as needed).
+config: "configs/baseline.yaml"
+val_csv: "data/splits/val.csv"
+images_dir: "data/raw/train/images"
+limit: 16            # example small run; set null for the full validation split
+tolerance_m: 1.0     # buffered-centreline tolerance, metres
+raw_threshold: 0.5   # fixed threshold for the raw_proxy comparison
+
+# Axis 1: hysteresis thresholds (0 < low <= high <= 1).
+thresholds:
+  - {low: 0.20, high: 0.45}   # baseline defaults
+  - {low: 0.10, high: 0.30}
+  - {low: 0.30, high: 0.60}
+
+# Axis 2: connected-component cleanup before skeletonisation (pixels).
+min_component_pixels:
+  - 0       # no cleanup (baseline default)
+  - 8
+  - 32
+
+# Axis 3: minimum retained line length after tracing (metres).
+min_line_length_m:
+  - 0.0     # keep all traced fragments (baseline default)
+  - 3.0
+  - 5.0
+
+# Example commands (one combination per invocation):
+#   py tools/evaluate_checkpoints.py --config configs/baseline.yaml \
+#     --checkpoints checkpoints/smoke/best.pt --val-csv data/splits/val.csv \
+#     --images-dir data/raw/train/images --limit 16 \
+#     --low 0.20 --high 0.45 --min-component-pixels 0 --min-line-length-m 0.0 \
+#     --out logs/eval_smoke_limit16.json
+#
+# Watch fullpath_proxy.all / nonempty_ref (f1_proxy micro-aggregated) and
+# empty_ref.empty_fp_pixels across the grid; a setting that only helps the
+# "all" stratum by deleting empty-tile false positives is not a topology win.
